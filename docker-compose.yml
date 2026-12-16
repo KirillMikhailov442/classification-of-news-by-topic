@@ -1,0 +1,43 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./model:/app/model:ro
+      - ./data:/app/data:ro
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: /api
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+  ml:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    working_dir: /app
+    volumes:
+      - ./model:/app/model
+      - ./data:/app/data:ro
+      - ./reports:/app/reports
+    command: uv run python -m ml.main
+    profiles: [ml]
+
+  test:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    working_dir: /app
+    volumes:
+      - ./model:/app/model:ro
+      - ./data:/app/data:ro
+    command: uv run pytest tests/test_basic.py -v
+    profiles: [test]
