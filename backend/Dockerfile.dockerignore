@@ -1,0 +1,7 @@
+frontend
+.git
+model
+reports
+**/.venv
+**/__pycache__
+**/*.pyc
