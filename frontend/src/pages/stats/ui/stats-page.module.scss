@@ -1,0 +1,57 @@
+
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.title {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.statCard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.muted {
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+
+.num {
+  font-size: 36px;
+  font-weight: 600;
+}
+
+.avgList {
+  display: flex;
+  flex-direction: column;
+}
+
+.avgRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--border);
+  padding: 12px 0;
+}
+
+.error {
+  color: var(--destructive);
+  font-size: 14px;
+}

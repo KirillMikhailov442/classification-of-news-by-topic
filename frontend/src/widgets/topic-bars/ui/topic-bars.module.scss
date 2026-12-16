@@ -1,0 +1,39 @@
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 100px 1fr 48px;
+  gap: 12px;
+  align-items: center;
+}
+
+.name {
+  color: var(--foreground);
+}
+
+.track {
+  display: block;
+  height: 8px;
+  border-radius: 9px;
+  background: var(--muted);
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: 9px;
+  background: var(--primary);
+  transition: width 0.3s ease;
+}
+
+.label {
+  font-size: 14px;
+  text-align: right;
+  white-space: nowrap;
+}
