@@ -39,21 +39,10 @@ uv run --project backend pytest tests/test_basic.py -v      # тесты
 
 ```mermaid
 flowchart LR
-    U[Пользователь] --> FE[Frontend<br/>React + TypeScript<br/>nginx :8080]
-
-    subgraph BACKEND[Backend — FastAPI :8000]
-        R[Routes<br/>/predict /stats /health] --> S[Services<br/>Classifier / Dataset]
-        S --- DTO[DTO<br/>pydantic-контракты]
-    end
-
-    FE -->|HTTP /api/*| R
-    S --> M[(Модель<br/>news_classifier.pkl)]
-    S --> D[(Хранилище данных<br/>bbc-text.csv)]
-    ML[ML-пакет<br/>обучение: кросс-валидация,<br/>наивный Байес vs LogReg] --> M
-    D --> ML
-    T[Тесты pytest<br/>test_basic.py] --> R
+    U[Пользователь] --> FE[Клиент<br/>React + nginx :8080]
+    FE -->|POST /api/predict| API[API<br/>FastAPI :8000]
+    API -->|predict_proba| M[(Модель<br/>news_classifier.pkl)]
 
     style M fill:#fff3d6
-    style D fill:#e8f0ff
 ```
 
