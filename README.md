@@ -39,12 +39,14 @@ uv run --project backend pytest tests/test_basic.py -v      # тесты
 
 ```mermaid
 flowchart LR
-    U[Пользователь] --> B[Браузер<br/>React-приложение]
-    B -->|GET статика| N[nginx :8080<br/>раздаёт собранный React,<br/>проксирует /api/*]
-    B -->|POST /api/predict| N
-    N -->|/api/*| API[API<br/>FastAPI :8000]
+    U[Пользователь] --> N[nginx :8080<br/>входная точка]
+    N -->|отдаёт статику| W[Веб-приложение<br/>React, в браузере]
+    W -->|POST /api/predict| N
+    N -->|проксирует /api/*| API[API<br/>FastAPI :8000]
     API -->|predict_proba| M[(Модель<br/>news_classifier.pkl)]
 
     style M fill:#fff3d6
 ```
+
+Веб-приложение доступно на порту **8080** (через nginx), API — на порту **8000**.
 
